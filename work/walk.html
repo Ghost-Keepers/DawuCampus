@@ -1,0 +1,10 @@
+<section id="walkUI" hidden aria-label="第一人称漫游">
+<button id="radar" title="打开校园地图 (M)" aria-label="打开校园地图"><div id="localMap"></div><span id="heading"></span><b id="region">校门</b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+<div id="pad" aria-label="拖动摇杆行走"><div id="knob"></div></div>
+<div id="walkHints"><span>WASD 行走　·　Shift 加速　·　拖动环顾　·　M 地图　·　Esc 退出</span><span>左侧摇杆行走　·　滑动画面环顾</span></div>
+</section>
+<dialog id="campusMap">
+<div class="mapTitle"><strong>校园地图</strong><button id="mapClose" aria-label="关闭地图">✕</button></div>
+<div id="plan"><img alt="校园平面图" draggable="false" src="data:image/webp;base64,WALKMAP"><span id="you"></span></div>
+<p id="mapNote" role="status">点击地点或空地，从那里继续漫游</p>
+</dialog>

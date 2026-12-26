@@ -1,0 +1,541 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>大悟县第一中学 · 三维校园</title>
+<style>
+*{box-sizing:border-box}body{height:100vh;margin:0;overflow:hidden;color:#153f3e;font:14px "Microsoft YaHei",sans-serif;background:linear-gradient(#c4dce3,#e1ecec 46%,#f1efe6);user-select:none}canvas{position:fixed;inset:0;touch-action:none;outline:none;cursor:grab}canvas:active{cursor:grabbing}
+header{position:fixed;left:3.3vw;top:4.4vh;pointer-events:none;text-shadow:0 1px 10px #fff9}small{font:600 11px Arial;letter-spacing:2.3px;color:#41686a}small:before{content:'';display:inline-block;width:25px;height:2px;vertical-align:middle;background:#54807a;margin-right:10px}h1{font:700 clamp(23px,2.35vw,39px) SimSun,serif;margin:9px 0;letter-spacing:.08em}header div{font-size:12px;letter-spacing:2px;color:#406866}button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;border-radius:30px;padding:11px 17px;white-space:nowrap;transition:background .2s}button:hover{background:#e0ede7}button.sel{background:#1f5754;color:white}.panel{background:#fffffff2;box-shadow:0 6px 22px #29483c17,0 1px 3px #25443d17;border:1px solid #fff;border-radius:30px;display:flex;gap:3px;padding:5px}nav{position:fixed;bottom:5.5vh;left:50%;transform:translateX(-50%)}aside{position:fixed;top:4vh;right:3vw}aside button{font-size:13px;padding:9px 14px}#tools{position:fixed;right:3vw;bottom:6vh;flex-direction:column}#tools button{font:22px Arial;width:40px;height:40px;padding:0}#tools svg{vertical-align:middle}footer{text-shadow:0 1px 3px white,0 0 6px white;position:fixed;bottom:1.8vh;text-align:center;left:0;right:0;font-size:12px;color:#526962;pointer-events:none}
+.pin{position:fixed;background:#fffffff2;box-shadow:0 2px 9px #16372b35;font-size:12px;letter-spacing:1px;padding:6px 12px;font-weight:bold;transform:translate(-50%,-100%) translateY(-23px)}.pin:before{content:"";position:absolute;left:50%;top:100%;width:1px;height:19px;background:white}.pin:after{content:"";position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);width:6px;height:6px;border:2px solid white;border-radius:50%;background:#246f63}
+dialog{border:0;border-radius:21px;color:#193f40;max-width:min(92vw,485px);padding:26px 32px;line-height:1.9;box-shadow:0 15px 65px #19383438}dialog::backdrop{background:#172d2f44}a{color:#39756c}dialog h2{margin:0;font:700 24px SimSun,serif}dialog button{float:right;padding:2px 13px}#loading{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%)}.near header{background:#ffffffdc;border-radius:12px;padding:12px 18px}.near header div,.near header small{display:none}.near h1{font-size:21px;margin:0}
+@media(max-width:760px){header{top:21px;left:18px}header small{font-size:9px}header div{font-size:10px}aside{top:110px;right:auto;left:18px}aside button{padding:6px 10px;font-size:12px}nav{bottom:23px;max-width:96vw;overflow:auto}nav button{padding:10px 9px;font-size:12px}#tools{bottom:92px}footer{display:none}h1{font-size:23px}.near aside{top:80px}}
+
+nav.panel{max-width:calc(100vw - 190px);overflow-x:auto;scrollbar-width:thin}nav button{padding:10px 14px}
+#comparison{position:fixed;right:3vw;top:calc(4vh + 62px);border:1px solid #fffd;border-radius:16px;padding:6px;background:#fffffff5;box-shadow:0 9px 32px #13282a30;width:min(318px,27vw)}
+#comparison.large{width:min(740px,65vw)}
+#comparison img{display:block;width:100%;max-height:32vh;object-fit:contain;border-radius:12px;background:#e8eeed;cursor:zoom-in}
+#comparison.large img{max-height:55vh;cursor:zoom-out}
+#comparison div{display:flex;align-items:center;font-size:12px;padding:4px 6px 0;gap:6px}
+#caption{flex:1}#which{color:#60817d;font:11px Arial}#comparison button{padding:4px 7px;font:18px Arial}
+#hide{position:absolute;right:10px;top:10px;background:#fffe}
+@media(max-width:1050px){nav.panel{max-width:96vw}nav button{padding:10px 9px}#tools{bottom:108px}#comparison{width:38vw}}
+@media(max-width:760px){#comparison{top:156px;left:16px;width:51vw}.near #comparison{top:126px}#comparison.large{width:91vw}#comparison img{max-height:18vh}#comparison.large img{max-height:46vh}#comparison div{font-size:11px;gap:1px}#comparison button{padding:3px 6px}aside button{padding:6px 9px}}
+nav.panel{width:max-content;max-width:min(1140px,calc(100vw - 180px));flex-wrap:wrap;justify-content:center;gap:1px;overflow:visible;bottom:4.6vh;border-radius:22px}
+nav.panel button{padding:10px 7px;font-size:13px}
+@media(max-width:1200px){nav.panel{max-width:90vw}nav.panel button{padding:8px 9px}#tools{bottom:17vh}}
+@media(max-width:780px){nav.panel{max-width:97vw;bottom:8px}.near aside.panel{top:64px;left:8px;right:auto;max-width:97vw;flex-wrap:wrap}.near aside.panel button{font-size:12px;padding:7px}nav.panel button{padding:7px;font-size:12px}#tools{bottom:145px}}
+@media(min-width:1201px) and (max-width:1510px){nav.panel{width:1040px}nav.panel button{padding:8px 9px}#tools{bottom:15vh}}
+@media(max-width:780px){nav.panel{overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;width:97vw}#tools{bottom:74px}}
+#sunControl{position:relative}#sunMenu{position:absolute;top:calc(100% + 12px);left:0;background:#fffffff7;border:1px solid #fff;padding:5px;border-radius:16px;box-shadow:0 7px 24px #15393424;z-index:5}
+#sunMenu button{display:block;width:100%;padding:9px 18px}#daylight{background:#e3efea;color:#154b40}aside.panel{z-index:4}
+@media(max-width:780px){.near aside.panel{top:78px}.near #comparison{top:138px}}
+@media(max-width:455px){aside.panel,.near aside.panel{left:2vw;max-width:96vw;flex-wrap:wrap;gap:0}aside.panel button,.near aside.panel button{font-size:12px;padding:7px 5px}}
+</style>
+<body><canvas id="scene"></canvas><div id="pins"></div>
+<header><small>DAWU NO. 1 HIGH SCHOOL</small><h1>大悟县第一中学</h1><div>湖北 · 孝感　/　校园外景复原示意</div></header>
+<aside class="panel"><div id="sunControl"><button id="daylight" aria-label="切换日照" aria-expanded="false" aria-controls="sunMenu">晴日  ▾</button><div id="sunMenu" hidden></div></div><button id="labels" class="sel">地标</button><button id="auto">环视</button><button id="detail" hidden>近看门窗</button><button id="compare">实景对照</button><button id="about">模型说明</button></aside>
+<div class="panel" id="tools"><button id="reset" title="复位" aria-label="复位"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10l9-7 9 7M5 9v12h5v-7h4v7h5V9"/></svg></button><button id="plus" title="放大">+</button><button id="minus" title="缩小">−</button></div>
+<nav class="panel"></nav><footer>拖动旋转　·　滚轮缩放　·　右键平移　·　双击定位</footer>
+<section id="comparison" hidden><img id="source" title="点击放大或缩小"><button id="hide" aria-label="关闭实景">×</button><div><span id="caption"></span><button id="prev" aria-label="上一张">‹</button><span id="which"></span><button id="next" aria-label="下一张">›</button></div></section><dialog><button onclick="this.parentElement.close()">✕</button><h2>关于这座校园 · V17</h2><p>在 V16 的 Blender 工程上精修树木、草坪、花坛、道路及广场。选“花带细部”“林下草坪”“树冠枝叶”“路缘排水”和“雕塑绿岛”查看近景。树种、花色、铺地和灯具等细节参考不同年份的校园照片估算。</p><p>湖北省孝感市大悟县，环河东街 238 号。正门两侧的弧形砖墙与铁围栏相连。临河马路在围栏外，门前空地与路面直接相接。沿教学楼前的路可直达行政楼中门。运动场入口设在西南路口，运动场西侧的直路从该路口延伸到北侧道路。篮球场由北往南收窄，依次布置三片全场、两片全场、一片全场和相邻的半场，半场南面按照片可见部分布置三张乒乓球桌。选择“升旗台”后，点击“近看国旗”可查看旗面，再点“看升旗台”返回。点击“实景对照”可切换当前区域的参考照片，点击照片可放大。</p><p>点击右上角的日照按钮，可在晴日、晨光和夕照之间切换。玻璃反射取自模型内的环境采样，远山、天空和日照为视觉模拟。照片来自不同年份，实景与模型的视角不完全相同。选择教学楼、外楼梯、实验楼或食堂后，点击“近看门窗”查看局部。长廊旁球桌按四张示意，老子像的面部、衣褶和小亭的结构按照片推定。楼高、色彩、绿化、楼体尺度、围栏样式、沿河路宽、局部道路、入口造型与景观细部为目测近似，影像年代可能不同。未建室内，不用于测绘或施工。</p><p>参考资料　<a href="https://www.amap.com/place/B02C8002AK" target="_blank">高德校址</a> · <a href="https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9" target="_blank">Esri World Imagery</a><br><a href="https://huazhongcnc.com/portal/article/index/id/551/cid/13.html" target="_blank">校门照片</a> · <a href="https://hbwh.wenming.cn/wmcj/wmdw/201904/t20190418_5804412.html" target="_blank">广场实景</a> · <a href="https://news.cnhubei.com/content/2025-05/23/content_19200475.html" target="_blank">教学楼侧影</a> · <a href="https://news.hubeidaily.net/pc/c_5266371.html" target="_blank">足球场</a></p><button id="download" class="sel">保存 GLB 模型 ↓</button></dialog><div id="loading">正在载入三维校园…</div>
+<script>/*THREE*/</script><script>
+const $=s=>document.querySelector(s),T=THREE,canvas=$('canvas'),D=Math.PI,V=T.Vector3;
+const data='DATAHERE';
+async function init(){
+const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0)),buf=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+$('#download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf]));a.download='DawuCampus.glb';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<800?1.35:1.75));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
+const scene=new T.Scene,cam=new T.PerspectiveCamera(36,1,.19,4500),root=new T.Group;
+scene.add(root);const len=new DataView(buf).getUint32(12,true),doc=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,len))),offset=28+len;
+function get(i,k,C){let a=doc.accessors[i],b=doc.bufferViews[a.bufferView];return new T.BufferAttribute(new C(buf,offset+b.byteOffset,a.count*k),k,!!a.normalized)}
+const maps=await Promise.all(doc.images.map(async img=>{
+ const v=doc.bufferViews[img.bufferView],blob=new Blob([new Uint8Array(buf,offset+v.byteOffset,v.byteLength)],{type:img.mimeType});
+ const url=URL.createObjectURL(blob),im=new Image();im.src=url;await im.decode();URL.revokeObjectURL(url);
+ const t=new T.Texture(im);t.flipY=false;t.colorSpace=T.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+ t.wrapS=t.wrapT=T.RepeatWrapping;t.needsUpdate=true;return t;
+}));
+const sites=[["05.1", 27.03, -4.59, 8.4], ["05.2", 36.21, -39.78, 8.4], ["05.3", 43.35, -74.97, 8.4], ["07.", -22.44, 46.92, 6.4], ["10.1", 91.92439024390245, -156.02268292682928, 9.5], ["11.2", 45.900000000000006, 228.34317073170732, 7], ["12.1", -98.39268292682928, 43.62365853658536, 1.1], ["08 ", 13.77, 128.52, 8], ["11.1", -112.07560975609756, 223.36756097560976, 9], ["03.2", -121.89, 92.31, 3.8]];
+async function embedded(src,color=false){
+ const image=new Image();image.src=src;await image.decode();
+ const tex=new T.Texture(image);tex.flipY=false;
+ tex.colorSpace=color?T.SRGBColorSpace:T.NoColorSpace;
+ if(!color)tex.wrapS=tex.wrapT=T.RepeatWrapping;
+ tex.needsUpdate=true;return tex;
+}
+const [atlas,weatherMap]=await Promise.all([embedded('ATLAS_DATA',true),embedded('WEATHER_DATA')]);
+const skySource=`uniform sampler2D weatherMap;
+uniform vec3 sunDir;
+uniform float warm;
+uniform float skyGain;
+// All lighting and reflections use linear RGB. Layers share the same solar azimuth.
+float weather(vec2 p){ return texture2D(weatherMap,p).r; }
+vec3 atmosphere(vec3 ray){
+ float y=clamp(ray.y,0.,1.);
+ float alignment=max(dot(ray,sunDir),0.);
+ vec3 horizon=mix(vec3(.78,.885,.98),vec3(1.26,.77,.46),warm);
+ vec3 zenith=mix(vec3(.055,.236,.544),vec3(.12,.23,.45),warm);
+ vec3 sky=mix(horizon,zenith,1.-exp(-3.65*y));
+ sky+=vec3(1.,.85,.59)*(.21*pow(alignment,8.)+.32*pow(alignment,120.)+3.1*pow(alignment,1600.));
+ vec2 p=ray.xz*(.052/(y+.045))+vec2(.134,.368);
+ vec2 q=p*vec2(.9,1.14);
+ vec2 sun=sunDir.xz;
+ float curl=texture2D(weatherMap,q*1.8).g;
+ q+=.021*(curl-.5);
+ float field=weather(q)+.21*(weather(q*3.6)-.5)+.09*(weather(q*8.)-.5);
+ float thick=smoothstep(.494,.79,field);
+ float alpha=smoothstep(.457,.635,field)*smoothstep(.018,.155,y);
+ float rim=clamp(3.6*(field-weather(q+.019*sun)),0.,1.);
+ float veil=texture2D(weatherMap,p*vec2(.63,2.6)+.12).g;
+ sky=mix(sky,horizon,.19*smoothstep(.51,.84,veil)*smoothstep(.02,.19,y));
+ vec3 cloud=mix(vec3(1.44,1.48,1.49),vec3(.56,.675,.81),thick);
+ cloud+=vec3(.72,.60,.45)*(rim+.65*pow(alignment,8.));
+ cloud*=mix(vec3(1.),vec3(1.21,.85,.64),warm);
+ sky=mix(sky,cloud,alpha*.91);
+ // A haze-softened horizon is only a background, outside the campus mesh.
+ vec2 h=ray.xz*.245;
+ float farLine=.022+.073*(weather(h+.31)-.4)+.009*(weather(h*5.)-.5);
+ float nearLine=.004+.050*(weather(h-.51)-.43)+.01*(weather(h*11.)-.5);
+ sky=mix(sky,mix(vec3(.435,.56,.65),vec3(.63,.52,.46),warm),.80*(1.-smoothstep(farLine-.002,farLine+.002,ray.y)));
+ sky=mix(sky,mix(vec3(.29,.42,.48),vec3(.43,.40,.35),warm),.76*(1.-smoothstep(nearLine-.001,nearLine+.001,ray.y)));
+ return sky*skyGain;
+}
+`;
+const daylight={weatherMap:{value:weatherMap},sunDir:{value:new V()},warm:{value:0},skyGain:{value:1}};
+const glassCode=`
+uniform sampler2D surroundings;
+uniform vec4 site;
+vec3 reflectedCampus(vec3 position,vec3 dir,float water){
+ vec3 ambient=atmosphere(dir);
+ float range=mix(38.,13.,water);
+ vec3 ray=normalize(position-site.xyz+range*dir);
+ vec3 a=abs(ray);
+ float span=max(.0001,max(a.x,a.z));
+ float face;vec2 uv;
+ if(a.z>=a.x){
+  face=ray.z>=0.?0.:2.;
+  uv=vec2(-sign(ray.z)*ray.x,-ray.y);
+ }else{
+  face=ray.x>=0.?1.:3.;
+  uv=vec2(sign(ray.x)*ray.z,-ray.y);
+ }
+ uv=.5+.5*uv/span;
+ float border=smoothstep(.0,.08,uv.y)*(1.-smoothstep(.93,1.,uv.y));
+ vec2 base=vec2(mod(site.w,2.)*4.+face,floor(site.w*.5));
+ vec2 at=(base+clamp(uv,.004,.996))/vec2(8.,5.);
+ vec4 sampleColor=texture2D(surroundings,at,-.5);
+ float rim=min(uv.x,1.-uv.x);
+ float adjacent=mod(face+(uv.x<.5?1.:3.),4.);
+ vec2 seam=vec2(uv.x<.5?.994:.006,clamp(uv.y,.004,.996));
+ vec4 other=texture2D(surroundings,(base+vec2(adjacent-face,0.)+seam)/vec2(8.,5.),-.5);
+ sampleColor=mix((other+sampleColor)*.5,sampleColor,smoothstep(0.,.016,rim));
+ vec3 ground=mix(vec3(.20,.27,.22),vec3(.25,.29,.30),water);
+ ambient=mix(ground,ambient,smoothstep(-.17,.018,dir.y));
+ vec3 local=mix(sampleColor.rgb,vec3(dot(sampleColor.rgb,vec3(.21,.715,.075))),.18)*mix(vec3(1.02,1.11,1.14),vec3(1.16,.90,.75),warm);
+ return mix(ambient,local,sampleColor.a*border);
+}
+`;
+const normalIDs=new Set(doc.materials.filter(m=>m.normalTexture).map(m=>m.normalTexture.index));
+for(let id of normalIDs)maps[id].colorSpace=T.NoColorSpace;
+const shaderCache=new Map();
+function surfaceMaterial(id,siteID){
+ const key=id+'/'+siteID;if(shaderCache.has(key))return shaderCache.get(key);
+ const m=doc.materials[id],p=m.pbrMetallicRoughness,leaf=m.alphaMode==='MASK';
+ const opts={vertexColors:true,side:T.DoubleSide,alphaTest:m.alphaCutoff||0,flatShading:id!==17&&id<19,roughness:p.roughnessFactor,metalness:p.metallicFactor};
+ if(p.baseColorTexture)opts.map=maps[p.baseColorTexture.index];
+ if(m.normalTexture){opts.normalMap=maps[m.normalTexture.index];opts.normalScale=new T.Vector2(1,1).multiplyScalar(m.normalTexture.scale)}
+ const mat=new T.MeshStandardMaterial(opts);
+ if(leaf){mat.shadowSide=T.DoubleSide;mat.alphaTest=id===25?.194:id>=24?.216:.269;mat.alphaToCoverage=true}
+ const mirror=siteID>=0&&(id===7||id===8||id===0);
+ mat.customProgramCacheKey=()=>id+':'+mirror;
+ mat.onBeforeCompile=s=>{
+  Object.assign(s.uniforms,daylight);
+  if(mirror){
+   const [,x,z,h]=sites[siteID];
+   s.uniforms.site={value:new T.Vector4(x,h,z,siteID)};
+   s.uniforms.surroundings={value:atlas};
+  }
+  const varying='varying vec3 campusPos; varying float finishKind;\n';
+  s.vertexShader=varying+'attribute float surfaceKind;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ncampusPos=position; finishKind=surfaceKind;');
+  s.fragmentShader=varying+skySource+(mirror?glassCode:'')+s.fragmentShader;
+  let tone=`
+   vec2 metres=campusPos.xz+vec2(campusPos.y*.67,campusPos.y*.53);
+   vec3 detail=texture2D(weatherMap,metres*.062).rgb-.5;
+  `;
+  if(id===0)tone+=`
+   if(finishKind>4.5){
+    vec3 speckle=texture2D(weatherMap,metres*.86).rgb-.5;
+    diffuseColor.rgb*=vec3(.89,.8,.79)*(.93+.34*speckle.b+.19*speckle.g+.14*detail.g+.18*(weather(metres*.019)-.5));
+   }else if(finishKind>3.5){
+    vec2 turf=vec2(dot(campusPos.xz,vec2(.86027,.50984)),dot(campusPos.xz,vec2(-.50984,.86027)));
+    vec3 blades=texture2D(weatherMap,turf*vec2(.76,.29)).rgb-.5;
+    diffuseColor.rgb*=vec3(.91,.959,.94)*(.94+.33*blades.b+.23*blades.g+.21*detail.r+.16*(weather(metres*.021)-.5));
+   }else if(finishKind>2.5){
+    vec3 grit=texture2D(weatherMap,metres*.24).rgb-.5;
+    float broad=weather(metres*.009)-.5;
+    diffuseColor.rgb*=.89+.16*detail.r+.14*grit.g+.23*grit.b+.19*broad;
+   }else if(finishKind<.5){
+    float fleck=texture2D(weatherMap,metres*.4).b-.5;
+    float wear=(1.-smoothstep(.16,1.8,campusPos.y))*smoothstep(.1,.48,campusPos.y);
+    diffuseColor.rgb*=.99+.058*detail.g+.075*fleck-.108*wear;
+   }
+  `;
+  if(id===19)tone+=`
+    vec2 wall=vec2(campusPos.x+campusPos.z,campusPos.y);
+    float runs=texture2D(weatherMap,wall*vec2(.13,.009)).g;
+    diffuseColor.rgb*=.988+.103*detail.r+.063*detail.g-.088*max(0.,runs-.41);
+  `;
+  if(id===5)tone+=`
+    float broad=weather(metres*.0065)-.5;
+    diffuseColor.rgb*=vec3(.90,.93,.98)+vec3(.54,.29,.14)*broad+detail.g*.135+vec3(.26,.16,.11)*(weather(metres*.022)-.5);
+  `;
+  if(id===1||id===2||id===3||id===4||id>=12)tone+=`
+   float marks=texture2D(weatherMap,vec2(campusPos.x+campusPos.z,campusPos.y*.11)*.067).g-.5;
+   diffuseColor.rgb*=.986+.081*detail.g+.065*marks+.058*(weather(metres*.011)-.5);
+  `;
+  if(id===14||id===15||id===18)tone+=`
+    vec2 world=campusPos.xz;
+    vec3 wear=texture2D(weatherMap,world*.033).rgb-.5;
+    diffuseColor.rgb*=.99+wear.r*.083+wear.g*.052+.053*(weather(world*.0062)-.5);
+  `;
+  if(id===5)tone+=`
+    vec2 uv17=campusPos.xz;
+    vec3 blades17=texture2D(weatherMap,uv17*vec2(.69,.43)).rgb-.5;
+    float soil17=weather(uv17*.057+detail.r*.06)-.5;
+    diffuseColor.rgb*=vec3(.889,.933,.931)*(.975+.206*blades17.b+.127*blades17.g+.195*soil17);
+    diffuseColor.rgb+=vec3(.029,.013,.006)*smoothstep(.122,.356,soil17);
+  `;
+  if(id===6||id===17)tone+=`
+    vec2 uvVeg=vec2(campusPos.x+campusPos.z,campusPos.y);
+    vec3 grain17=texture2D(weatherMap,uvVeg*vec2(.673,.19)).rgb-.5;
+    diffuseColor.rgb*=.967+grain17.g*.31+grain17.r*.24+.127*detail.b;
+  `;
+  if(id===15)tone+=`
+    vec3 grain17=texture2D(weatherMap,metres*1.28).rgb-.5;
+    float wear17=weather(metres*.085)-.5;
+    diffuseColor.rgb*=vec3(.856,.837,.822)*(.966+.344*grain17.b+.19*grain17.g+.24*wear17);
+    diffuseColor.rgb+=vec3(.025,.021,.018)*smoothstep(.214,.35,grain17.b);
+  `;
+  if(id===14||id===18)tone+=`
+    vec3 mineral17=texture2D(weatherMap,metres*.906).rgb-.5;
+    diffuseColor.rgb*=vec3(.971,.983,.993)*(.997+.111*mineral17.b+.074*mineral17.g+.073*detail.r);
+  `;
+  if(leaf)tone+=`
+    vec2 luv17=campusPos.xz+vec2(campusPos.y*.71,campusPos.y*.54);
+    float v17=weather(luv17*.37)-.5;
+    diffuseColor.rgb*=vec3(1.01,1.045,1.048)+v17*vec3(.56,.38,.2);
+  `;
+  s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+tone);
+  let polish='';
+  if(leaf)polish+=`
+   float transmission17=pow(max(0.,dot(normalize(campusPos-cameraPosition),sunDir)),2.);
+   outgoingLight=outgoingLight*.677+diffuseColor.rgb*(vec3(.314,.329,.269)+vec3(.625,.49,.257)*transmission17);
+   
+  `;
+  if(mirror)polish+=`
+   if(finishKind>.5&&finishKind<2.5){
+    vec3 nWorld=inverseTransformDirection(normal,viewMatrix);
+    vec3 viewRay=normalize(campusPos-cameraPosition);
+    float water=step(1.5,finishKind);
+    if(water>.5){
+      vec2 ripple=texture2D(weatherMap,campusPos.xz*vec2(.27,.63)).rg-.5;
+      nWorld=normalize(vec3(ripple.x*.034,1.,ripple.y*.034));
+      diffuseColor.rgb=vec3(.058,.091,.032);
+    }
+    vec3 r=reflect(viewRay,nWorld);
+    vec3 environment=reflectedCampus(campusPos,r,water);
+    float grazing=pow(1.-clamp(abs(dot(nWorld,viewRay)),0.,1.),4.);
+    vec3 tint=mix(vec3(.74,.915,1.),vec3(.89,.945,.78),water);
+    float shine=mix(MIRROR_GAIN+.50*grazing,.47+.43*grazing,water);
+    vec3 inside=diffuseColor.rgb*mix(INSIDE_GAIN,.46,water)+totalSpecular*.5;
+    outgoingLight=mix(inside,environment*tint,shine);
+   }
+  `.replace('MIRROR_GAIN',id===8?'.105':id===7?'.264':'.32').replace('INSIDE_GAIN',id===8?'.68':id===7?'.535':'.44');
+  if(id===25)polish+=`outgoingLight=diffuseColor.rgb*vec3(.79,.842,.71)+outgoingLight*.31;`;
+  if(id===9||id===11||id===20||id===22)polish+=`
+    vec3 r=reflect(normalize(campusPos-cameraPosition),inverseTransformDirection(normal,viewMatrix));
+    outgoingLight+=mix(vec3(.19,.17,.14),vec3(.38,.50,.68),smoothstep(-.1,.6,r.y))*diffuseColor.rgb*.34;
+  `;
+  s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',polish+'\n#include <opaque_fragment>');
+ };
+ shaderCache.set(key,mat);return mat;
+}
+function swatch(hex){
+ let k=0;for(let j=0;j<6;j+=2)k=k*256+Math.round(255*((parseInt(hex.slice(j,j+2),16)/255+.055)/1.055)**2.4);
+ return k;
+}
+const glazed=new Set('46606b 324959 4b5b66 3f515e 445968 576876 617580 415867 70909f 809da9 78939e 667f90 688499 47778a 528195 588395 487180 436675 465963'.split(' ').map(swatch));
+const texturedLand=new Set('738287 c7bfae d2c4ab bd504d ce625e 2c8548 54a557'.split(' ').map(swatch));
+const turf16=new Set(['2c8548','54a557'].map(swatch)),rubber16=new Set(['bd504d','ce625e'].map(swatch));
+const pool16=new Set(['79a7a1','82b3ae','7ea6a0'].map(swatch));
+const waterTone=swatch('447f7e');
+for(let m of doc.meshes){
+ const building=new T.Group();building.name=m.name;root.add(building);
+ let siteID=sites.findIndex(([prefix])=>m.name.startsWith(prefix));
+ if(m.name.startsWith('09 '))siteID=7;
+ for(const p of m.primitives){
+  let g=new T.BufferGeometry;g.setAttribute('position',get(p.attributes.POSITION,3,Float32Array));g.setAttribute('color',get(p.attributes.COLOR_0,4,Uint8Array));
+  if(p.attributes.TEXCOORD_0!==undefined)g.setAttribute('uv',get(p.attributes.TEXCOORD_0,2,Float32Array));
+  const kind=new Uint8Array(g.attributes.position.count),colors=g.attributes.color.array;
+  if(p.material===7||p.material===8)kind.fill(1);
+  if(!p.material)for(let j=0;j<kind.length;j++){
+   let k=j*4,c=colors[k]*65536+colors[k+1]*256+colors[k+2];
+   if(siteID>=0&&glazed.has(c))kind[j]=1;
+   if(siteID===6&&c===waterTone)kind[j]=2;
+   if(texturedLand.has(c))kind[j]=3;
+   if(m.name.startsWith('13 ')) {
+    if(turf16.has(c))kind[j]=4;
+    if(rubber16.has(c))kind[j]=5;
+   }
+   if(siteID===6&&pool16.has(c))kind[j]=2;
+  }
+  g.setAttribute('surfaceKind',new T.BufferAttribute(kind,1));
+  g.setIndex(get(p.indices,1,Uint32Array));if(p.attributes.NORMAL!==undefined)g.setAttribute('normal',get(p.attributes.NORMAL,3,Float32Array));else g.computeVertexNormals();
+  let obj=new T.Mesh(g,surfaceMaterial(p.material,siteID));obj.name=m.name;obj.receiveShadow=true;obj.castShadow=(p.material>=19&&p.material!==25)||p.material<19&&!/^(01 |01\.1 |02 |02\.1 |13 |14 )/.test(m.name);building.add(obj)
+ }
+}
+
+const hemi=new T.HemisphereLight(0xc5e1ff,0xffe5cb,1.36);
+const light=new T.DirectionalLight(0xfff1d8,3.16);
+scene.add(hemi,light,light.target);light.castShadow=true;
+const smallGPU=innerWidth<800||renderer.capabilities.maxTextureSize<4096;
+const shadowSize=smallGPU?2048:4096;
+light.shadow.mapSize.set(shadowSize,shadowSize);
+light.shadow.bias=-.000114;light.shadow.normalBias=.033;
+light.shadow.camera.near=210;light.shadow.camera.far=1760;
+light.shadow.radius=1.85;renderer.shadowMap.type=T.PCFSoftShadowMap;
+const plane=new T.Mesh(new T.PlaneGeometry(4000,4000),new T.ShadowMaterial({opacity:.22}));
+plane.rotation.x=-D/2;plane.position.y=-8.3;plane.receiveShadow=true;scene.add(plane);
+const lightModes=[
+ ['晴日',[-.66,.936,.48],0xffefd5,3.39,0xd1e6ff,0xffe9ce,1.42,0,1.02],
+ ['晨光',[.83,.56,.34],0xffdbab,3.60,0xc8e1ff,0xffdfc6,1.63,.34,1.04],
+ ['夕照',[-.91,.34,.23],0xffb675,3.87,0xb2d4ff,0xffc397,1.23,.88,.82]
+];
+function setDay(index){
+ const [title,dir,color,intensity,up,under,fill,heat,gain]=lightModes[index];
+ daylight.sunDir.value.set(...dir).normalize();daylight.warm.value=heat;daylight.skyGain.value=gain;
+ light.color.setHex(color);light.intensity=intensity;hemi.color.setHex(up);hemi.groundColor.setHex(under);hemi.intensity=fill;
+ $('#daylight').textContent=title+'  ▾';
+ for(let [i,button] of [...$('#sunMenu').children].entries()){button.classList.toggle('sel',i===index);button.setAttribute('aria-pressed',i===index)}
+}
+function toggleSun(v){$('#sunMenu').hidden=!v;$('#daylight').setAttribute('aria-expanded',v)}
+for(const [index,[label]] of lightModes.entries()){
+ const opt=document.createElement('button');opt.textContent=label;
+ opt.onclick=()=>{setDay(index);shadowInfo=null;dirty=true;toggleSun(false);$('#daylight').focus()};$('#sunMenu').append(opt)
+}
+$('#daylight').onclick=()=>toggleSun($('#sunMenu').hidden);
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('#sunControl'))toggleSun(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleSun(false)});
+setDay(0);
+// HDR beauty buffer and depth-aware ambient shading. A full-screen triangle is
+// independent of the school mesh and never participates in picking or shadows.
+const hdr=renderer.capabilities.isWebGL2&&renderer.extensions.has('EXT_color_buffer_float');
+const multisample=renderer.capabilities.isWebGL2?Math.min(smallGPU?2:4,renderer.capabilities.maxSamples):0;
+const target=new T.WebGLRenderTarget(1,1,{samples:multisample,type:hdr?T.HalfFloatType:T.UnsignedByteType,depthBuffer:true});
+target.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
+const aoTarget=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
+const preview=new T.Scene(),postCamera=new T.OrthographicCamera(-1,1,1,-1,0,1);
+const screen=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial());screen.frustumCulled=false;preview.add(screen);
+const shared={...daylight,frameColor:{value:target.texture},depthMap:{value:target.depthTexture},aoMap:{value:aoTarget.texture},texel:{value:new T.Vector2()},
+ cameraRange:{value:new T.Vector2()},cameraRays:{value:new T.Vector2()},eyeAxes:{value:new T.Matrix3()},focusDist:{value:785},rested:{value:1}};
+function pass(source){
+ return new T.ShaderMaterial({uniforms:shared,depthTest:false,depthWrite:false,
+  vertexShader:'varying vec2 coord;void main(){coord=uv;gl_Position=vec4(position.xy,0.,1.);}',
+  fragmentShader:`
+   varying vec2 coord; uniform sampler2D depthMap;
+   uniform vec2 texel,cameraRange,cameraRays;
+   uniform mat3 eyeAxes;uniform float focusDist,rested;
+   float Z(vec2 uv){
+    #if __VERSION__ >= 300
+    float z=textureLod(depthMap,uv,0.).x;
+    #else
+    float z=texture2D(depthMap,uv).x;
+    #endif
+    return cameraRange.x*cameraRange.y/(cameraRange.y-z*(cameraRange.y-cameraRange.x));
+   }
+   vec3 pointAt(vec2 uv){return vec3((uv*2.-1.)*cameraRays,-1.)*Z(uv);}
+  `+source});
+}
+const occlusion=pass(`
+ void main(){
+  vec2 q=(floor(coord/texel)+.5)*texel;
+  vec3 p=pointAt(q);
+  if(-p.z>cameraRange.y*.99){gl_FragColor=vec4(1.);return;}
+  vec3 x0=p-pointAt(q-vec2(texel.x,0.)),x1=pointAt(q+vec2(texel.x,0.))-p;
+  vec3 y0=p-pointAt(q-vec2(0.,texel.y)),y1=pointAt(q+vec2(0.,texel.y))-p;
+  vec3 norm=normalize(cross(abs(x0.z)<abs(x1.z)?x0:x1,abs(y0.z)<abs(y1.z)?y0:y1));
+  float size=clamp(-p.z*.017,.55,5.6);
+  float reach=clamp(size/(-2.*p.z*cameraRays.y*texel.y),6.,64.);
+  float seed=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))*6.283185;
+  vec2 dir=vec2(cos(seed),sin(seed));
+  float sum=0.;
+  for(int i=0;i<16;i++){
+   float t=(float(i)+.4)/16.;
+   vec2 k=floor(dir*(1.35+t*t*reach)+.5);
+   vec3 delta=pointAt(q+k*texel)-p;
+   float len=length(delta);
+   float angle=max((dot(delta,norm)-.004*size)/max(len,.0001)-.055,0.);
+   sum+=angle*(1.-smoothstep(.24*size,1.42*size,len));
+   dir=mat2(-.737369,.675490,-.675490,-.737369)*dir;
+  }
+  gl_FragColor=vec4(vec3(exp(-.243*sum)),1.);
+ }`);
+const finish=pass(skySource+`
+ uniform sampler2D frameColor,aoMap;
+ vec3 film(vec3 c){
+  c=max(c-.008,vec3(0.));
+  float p=max(c.x,max(c.y,c.z));
+  float bright=max(0.,p-.68);
+  float mapped=.68+.32*bright/(bright+.32);
+  if(p>.68)c=mix(c*mapped/p,vec3(mapped),.22*bright/(.75+bright));
+  return mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,1.035);
+ }
+ void main(){
+  vec3 ray=normalize(eyeAxes*vec3((coord*2.-1.)*cameraRays,-1.));
+  vec4 sampleCol=texture2D(frameColor,coord);
+  float depth=Z(coord);
+  vec3 c=sampleCol.rgb;
+  if(sampleCol.a<.999){
+   vec3 bg=mix(atmosphere(ray),mix(vec3(.79,.84,.86),vec3(.535,.642,.68),smoothstep(.22,1.,-ray.y)),smoothstep(.015,.44,-ray.y));
+   c+=bg*(1.-sampleCol.a);
+  }
+  if(depth<cameraRange.y*.99&&sampleCol.a>.9){
+   float shade=0.,weights=0.;
+   if(rested>.5){
+    for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+     vec2 o=vec2(float(i),float(j));
+     vec2 pt=coord+texel*o*1.68;
+     float weight=1./(1.+dot(o,o)*.5+abs(Z(pt)-depth)/(.0037*depth+.013));
+     #if __VERSION__ >= 300
+     shade+=weight*textureLod(aoMap,pt,0.).r;
+     #else
+     shade+=weight*texture2D(aoMap,pt).r;
+     #endif
+     weights+=weight;
+    }
+    c*=mix(.14,1.,shade/weights);
+   }
+   float path=max(0.,depth-max(18.,focusDist*.91));
+   float haze=1.-exp(-path*mix(.00058,.00116,warm)*mix(1.,.46,smoothstep(260.,660.,focusDist)));
+   c=mix(c,mix(vec3(.61,.762,.932),vec3(.92,.627,.418),warm),min(.54,haze));
+  }
+  float lensFalloff=dot(coord-.5,coord-.5);
+  c=film(c*(1.04-.235*lensFalloff));
+  gl_FragColor=vec4(c,1.);
+  #include <colorspace_fragment>
+  gl_FragColor.rgb+=(fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.005837))))-.5)/255.;
+ }`);
+const bufferSize=new T.Vector2();
+function display(d){
+ renderer.getDrawingBufferSize(bufferSize);
+ const active=!!anim||rotate||fingers.size>0;
+ const ratio=Math.min(active?.74:1,Math.sqrt((smallGPU?1650000:4100000)/(bufferSize.x*bufferSize.y)));
+ const w=Math.max(2,Math.round(bufferSize.x*ratio)),h=Math.max(2,Math.round(bufferSize.y*ratio));
+ if(target.width!==w||target.height!==h){
+  target.setSize(w,h);aoTarget.setSize(Math.ceil(w*.55),Math.ceil(h*.55));
+ }
+ shared.texel.value.set(1/w,1/h);shared.focusDist.value=d;shared.rested.value=+!active;
+ shared.cameraRange.value.set(cam.near,cam.far);
+ shared.cameraRays.value.set(1/cam.projectionMatrix.elements[0],1/cam.projectionMatrix.elements[5]);
+ shared.eyeAxes.value.setFromMatrix4(cam.matrixWorld);
+ renderer.setRenderTarget(target);renderer.render(scene,cam);
+ if(!active){screen.material=occlusion;renderer.setRenderTarget(aoTarget);renderer.render(preview,postCamera)}
+ screen.material=finish;renderer.setRenderTarget(null);renderer.render(preview,postCamera);
+}
+
+const pix=(u,v)=>[(u-196)/.82,(v-26)/.82];
+const views=[['全景',387,850,5,-1.97,.84,785],['校门',121,954,8.38,-1.751,-.057,48],['广场',237,971,5.5,-1.12,.48,153],['教学楼',441,703,9,.96,.43,172],['运动场',709,751,3,-1.20,.75,268],['实验楼侧面',...pix(672,416),11,.84,.045,98],['行政楼',313,878,7.8,-.49,.17,83],['长廊',...pix(421,614),1.7,.142,1.14,138],['升旗台',631.07,704.45,9.5,1.153,.103,42],['外楼梯',351,769,10,.64,.25,43],['校前区',229,944,2,-1.04,.56,272],
+ ['喷泉',...pix(333,730),1.52,.02,.378,31],['实验楼',...pix(639,402),9,.74,.37,104],['车棚',...pix(590,472),2.9,.52,.36,78],['食堂',...pix(561,1025),7.8,-1.78,.43,101],['宿舍区',...pix(280,1048),9,-.48,.68,259],['篮球场',...pix(743,470),1.45,-.275,.408,80],
+ ['廊角球桌',...pix(404,619),1.36,-.84,.80,31.5],
+ ['老子像',...pix(395.2,619.5),2.23,-.276,-.046,9.48],
+ ['小亭',...pix(356,681),2.08,.082,.018,15.33],
+ ['亭后喷泉',...pix(346,700),2.12,-2.86,.688,55.2],
+ ['球场路网',...pix(718,449),1,0,1.567,229],
+ ['行政楼中门',...pix(466,690),3.3,2.23,1.12,83],
+ ['运动场入口',...pix(650,699),1.3,-.34,1.14,81],
+ ['食堂前路',...pix(531,1006),2.6,-2.03,1.06,136],
+ ['半场球桌',...pix(728,502),1.25,-.31,.912,47],
+ ['运动场直路',...pix(737,560),1,0,1.563,452],
+ ['门前空地',...pix(249,804),1.52,-1.75,1.095,158],
+ ['沿河围栏',...pix(261,730),1.7,-1.9,.263,42],
+ ['广场铺地',...pix(375,821),2.1,-1.75,1.362,209],
+ ['沿河总览',...pix(316,711),.2,-1.009,.868,525],
+ ['广场路口',...pix(338,816),1.5,-1.647,.975,103],['教学楼正面',414,775,13,.098,.245,91],['中心花坛',284,983,1.82,-1.12,.311,47],['林荫园路',...pix(388,685),2.33,.81,.081,16],["檐下灯笼", 116.23668851169518, 954.3290125929175, 9.91, -1.4053650727769864, -0.1889865551506894, 18.492140925268767], ["教室外廊", 400.4949997307886, 772.5922103895409, 9.889, -1.6598122642266273, 0.02192786745325745, 4.469557025030556], ["屋顶圆窗", 440.4303033914005, 779.7336608239226, 22.779, 0.28260630427477895, 0.18873530951807668, 26.234322632764886],["实验楼挑檐", 575.8731105571525, 505.38269381225604, 19.94, 0.4995284580099601, 0.18411960987189716, 26.545613573620784], ["实验楼门廊", 529.1075422126885, 500.61959447414716, 2.587, -0.6078457047977395, -0.042936731009946764, 10.879811073727337], ["行政楼石门厅", 284.707031634738, 889.9121137636706, 4.18, -0.5069363333208405, -0.09672346655873124, 14.70394504886359], ["弧形窗廊", 310.0269102014942, 897.9674217153697, 4.15, -0.9071023486994194, -0.05740636580842021, 14.46627111594415], ["玻璃大厅", 345.0, 910.0, 6.78, 0.48889934840972965, 0.03050451852759148, 30.492015348284212], ["食堂弧窗", 451.5599111093375, 1170.8784049190226, 9.064, -1.584299340378767, 0.09376658360845631, 27.299163650192657], ["食堂门廊", 445.9432128928219, 1217.9730582547181, 4.07, -1.8598466785818777, -0.03611400174792798, 12.463249977433655], ["食堂采光顶", 453.50624396856983, 1216.2166224014863, 16.64, -2.7915557263775312, 0.5589380439076139, 22.233279110378657], ["宿舍阳台", 148.9527393197919, 1225.873482939538, 11.46, 0.4728905042196861, 0.04878539860443516, 10.663156193172826], ["宿舍门厅", 138.13751158282767, 1223.6463531778716, 2.22, -0.6471634157099391, -0.026947417995675026, 8.907311603396392], ["宿舍圆楼", 9.75609756097561, 1298.780487804878, 15.7, 0.07600183867558619, 0.2872470860701081, 32.11993150677629],["看台雨棚", 776.1176139429422, 845.7931183422972, 6.81, -2.669129147868237, -0.023439915611008007, 26.879691218464544], ["主席台", 794.0845353122304, 801.0550171869361, 4.53, -2.490727750452124, 0.01155319608236837, 27.698579385954076], ["球门近景", 659.4561849434106, 840.769197522467, 1.56, -3.0148898542279174, 0.011280938099318355, 13.297048544695926], ["跑道分道线", 739.4679052317596, 863.3671591361649, 0.4, -0.26824398213780454, 0.37809115369652874, 14.980477295466923], ["篮架近景", 663.956869832505, 550.2015329503552, 2.927, 0.349086803117751, 0.13755422464102474, 6.585431572797641], ["球场灯杆", 668.502561941158, 583.1474284640065, 5.114, 0.44226183584580037, 0.35174493036735893, 6.80914943293213], ["球桌网架", 651.2612547495663, 585.9682186502488, 0.819, -1.0422136892998473, 0.18632091603806214, 4.458965799375459], ["喷泉白柱", 165.07460422665804, 844.1546914354817, 3.361, -0.22357809759460817, -0.06797937596753884, 19.388452465320693], ["池中汀步", 166.20836854135283, 856.5363204119292, 0.907, 0.5135786119573076, 0.09267298016784666, 9.109536157236546], ["柱头花饰", 172.30049851863066, 835.8225447881897, 5.916, -0.029819729069433656, -0.011654048597580938, 5.6633961542523235], ["红瓦廊角", 268.5346839412931, 745.0206230737691, 2.585, -2.5451275158379363, 0.07232780099805843, 13.492054143087332], ["廊下石凳", 273.81759159978225, 729.4601175092598, 1.84, -0.252002452076749, -0.010485822161874062, 8.201700799224511], ["小亭花池", 195.0783135172283, 798.8897424678871, 2.011, -0.6352660352980337, -0.013320227710421165, 15.090278360586991], ["亭内环座", 194.36008322079266, 797.0404347145115, 1.496, -0.21869452375401055, 0.020340731393652903, 5.604904727111782],["花坛近景", 261.6402615591698, 1000.5152209736058, 1.61, -0.9509064243319485, 0.2400652113690896, 9.042505183852537], ["花带细部", 263.1566259954287, 1002.5868312911678, 0.958, -2.6222485726689455, 0.42743788643769876, 2.90200792555775], ["花坛全貌", 284.4629852671944, 983.0842492110239, 1.41, -0.9149103198332378, 0.46810908031805315, 56.050582512584114], ["广场灯饰", 252.62900322420904, 954.9700185236871, 6.756, -2.2289437561264056, -0.05058414937721046, 8.029653541716481], ["雕塑绿岛", 181.35611167697476, 966.4555951642318, 5.093, -0.9913825846973419, -0.04488714423096559, 25.472413980618324], ["广场铺装", 193.11440347860864, 989.8404508261884, 0.848, -1.5826657420968615, 0.0985620784155441, 8.587173574582035], ["林下草坪", 233.6529411764706, 788.8039215686274, 0.694, -0.8696201627673971, 0.12943411739460664, 5.314821257577719], ["行道树", 232.8235294117647, 789.2352941176471, 3.16, 0.13413775349067023, -0.07785489974413243, 11.700226493534219], ["树冠枝叶", 232.01960784313727, 789.5686274509804, 5.95, -0.1500494233931065, -0.18609696610772491, 10.414827362947502], ["林间步道", 210.45490196078433, 796.7941176470588, 1.54, 0.883696660801681, 0.02025873197532866, 8.885665366195147], ["路缘排水", 242.14117647058825, 798.443137254902, 0.214, -0.7081159921558022, 0.2506231982809159, 5.26596477390421], ["林荫车道", 240.78431372549022, 781.9803921568628, 1.76, -0.2117935499496515, -0.00080851409657396, 12.368369496421103]];
+const refs=[[14,13,11,0],[2,1,0,3],[11,9],[19,6,5,7,12],[11,10],[17,20,12],[4,11,26],[22,23,8,5],[12,6],[21,19,5,7],[11,1],[16,15],[17,20,13],[13,14,17],[18,14],[18,13,14],[20,17],[23,22],[23,22],[24,25,22],[25,24,16],[13,20,14],[4,13,14],[13,12,11],[18,13,14],[20,13],[13,20,12],[1,0,2,13],[1,13,14],[11,4,9,13],[13,14,1],[26,11,9,13],[19,6,7,12],[11,26,9],[15,16,24,25],[2,0,1],[19,7,6],[19,12,6],[17, 20, 12], [17, 20], [4, 11, 26], [4, 11, 26], [4, 11], [18, 14], [18, 14], [18, 13], [18, 13, 14], [18, 13, 14], [13, 14, 18],[11, 12, 10], [10, 11, 12], [11, 12], [11, 12], [20, 17, 13], [20, 13], [20, 13], [16, 15], [15, 16], [16, 15], [8, 22, 23], [8, 23], [24, 25, 16], [24, 25],[11, 26, 9], [11, 26], [11, 26, 9], [11, 4, 26], [9, 11, 0], [9, 11, 1], [25, 24, 8], [16, 25, 23], [15, 16, 25], [24, 25, 23], [18, 20, 13], [20, 18, 11]];
+const media=PHOTO_ARRAY;
+let slide=0,refOn=false;
+function syncPhoto(){
+ const j=refs[idx], [title,img]=media[j[slide]];
+ dirty=true;if($('#source').getAttribute('src')!==img)$('#source').src=img;$('#source').alt=title;$('#caption').textContent=title;
+ $('#which').textContent=(slide+1)+' / '+j.length;
+ $('#next').hidden=$('#prev').hidden=j.length<2;
+ $('#comparison').hidden=!refOn;$('#compare').classList.toggle('sel',refOn);
+}
+$('#compare').onclick=()=>{refOn=!refOn;syncPhoto()};
+$('#hide').onclick=()=>{refOn=false;syncPhoto()};
+for(let [selector,step] of [['#next',1],['#prev',-1]])$(selector).onclick=()=>{slide=(slide+step+refs[idx].length)%refs[idx].length;syncPhoto()};
+$('#source').onclick=()=>$('#comparison').classList.toggle('large');
+let state,anim,idx,dirty=true,rotate=false,show=true,stamp=performance.now(),shadowInfo=null;
+const nearViews={
+ 1:['岗亭与伸缩门',113,968,3.18,-1.41,.045,17],
+ 15:['宿舍阳台',...pix(155,1113),10.6,.31,.093,40],
+ 33:['花坛边缘',256,1003,1.353,2.51,.295,10.69],
+ 5:['实验楼楼顶',...pix(670,442),22.22,.595,.273,18],
+ 8:['五星红旗',632.91,701.35,16.94,1.038,-.036,6.7],
+ 3:['教学楼外廊',374,767,10.25,.19,.07,24],
+ 9:['外梯平台',335.4,773.8,10.7,.71,.063,16],
+ 6:['行政楼门厅',305,894,4.5,-.04,.052,35],
+ 12:['实验楼入口',...pix(630,437),6.3,.23,.13,35],
+ 14:['食堂门厅',...pix(556,1021),6.8,-2.11,.07,24.5]
+};
+let detailOn=false;
+$('#detail').onclick=()=>go(idx,false,!detailOn);
+function preset(i){let [_,x,z,y,ang,el,d]=(detailOn?nearViews[i]:views[i]);return [(x-360)*.51,y,(z-773)*.51,ang,el,d*(i===36||i===44||i===60||i===62||i===64||i===69||i===70||i===72||i===74?1:Math.max(1,(i===0?1.53:1.38)/cam.aspect))]}
+function stop(){anim=null;rotate=false;$('#auto').classList.remove('sel')}
+function go(i,instant=false,close=false){
+ detailOn=!!nearViews[i]&&close;$('#detail').hidden=!nearViews[i];
+ $('#detail').textContent=i===8?(detailOn?'看升旗台':'近看国旗'):(i===1?(detailOn?'看校门':'近看岗亭'):i===15?(detailOn?'看宿舍区':'近看阳台'):i===33?(detailOn?'看花坛':'近看绿篱'):detailOn?'看整栋楼':i===5?'近看水箱':i===6?'近看门厅':i===9?'近看外梯':'近看门窗');
+ $('#detail').classList.toggle('sel',detailOn);
+ stop();idx=i;slide=0;syncPhoto();let v=preset(i);if(!state||instant)state=v;else{v[3]=state[3]+Math.atan2(Math.sin(v[3]-state[3]),Math.cos(v[3]-state[3]));anim={a:state.slice(),v,t:performance.now()}}
+ document.querySelectorAll('nav button').forEach(e=>{e.classList.toggle('sel',Number(e.dataset.view)===i);if(Number(e.dataset.view)===i)e.scrollIntoView({block:'nearest',inline:'nearest'})});dirty=true;shadowInfo=null;
+}
+[0,1,35,27,31,28,29,30,2,67,68,33,65,63,64,66,10,21,16,53,54,25,55,26,22,23,24,7,59,60,17,18,19,61,62,20,11,56,57,58,34,69,70,71,72,73,74,3,32,36,9,37,12,5,38,39,13,14,43,44,45,6,40,41,42,15,46,47,48,4,49,50,51,52,8].forEach((i)=>{let e=document.createElement('button');e.textContent=views[i][0];e.dataset.view=i;e.onclick=()=>go(i);$('nav').append(e)})
+const pins=[['喷泉',...pix(333,730),4,11],['车棚',...pix(591,471),4,13],['实验楼',...pix(639,400),21,12],['食堂',...pix(565,1027),17,14],['校门',121,954,17,1],['行政楼',316,852,19,6],['广场',279,983,5,2],['教学楼',430,693,24,3],['长廊',...pix(429,578),6,7],['小亭',...pix(356,681),5,19],['老子像',...pix(394.5,619.4),4.7,18],['乒乓球桌',...pix(411,605),1.2,17],['运动场',713,753,2,4],['篮球场',...pix(745,443),1,16],['宿舍区',...pix(280,1048),22,15]].map(([name,x,z,y,i])=>{let e=document.createElement('button');e.className='pin';e.innerText=name;e.onclick=()=>{if(i)go(i);else{stop();anim={a:state.slice(),v:[(x-360)*.51,10,(z-773)*.51,state[3],.62,190],t:performance.now()}}};$('#pins').append(e);return [e,new V((x-360)*.51,y,(z-773)*.51)]});
+function resize(){cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);go(idx||0,true,detailOn)}
+window.onresize=resize;resize();
+function draw(){
+ let [x,y,z,t,p,d]=state,s=Math.cos(p)*d;
+ cam.near=d<10?.062:Math.max(.12,d*.093);cam.far=d+1400;cam.updateProjectionMatrix();cam.position.set(x+s*Math.sin(t),Math.max(1.35,y+d*Math.sin(p)),z+s*Math.cos(t));cam.lookAt(x,y,z);cam.updateMatrixWorld();
+ document.body.classList.toggle('near',d<320);
+ let r=d<45?71:d<110?132:d<325?253:510;
+ if(!shadowInfo||(!anim&&(r!==shadowInfo[0]||Math.hypot(x-shadowInfo[1],z-shadowInfo[2])>r*.32))){
+ let focus=new V(r===510?0:x,0,r===510?0:z);light.position.copy(focus).addScaledVector(daylight.sunDir.value,1010);light.target.position.copy(focus);
+ let c=light.shadow.camera;Object.assign(c,{left:-r,right:r,top:r,bottom:-r});light.shadow.normalBias=Math.max(.012,r*.55/shadowSize);light.shadow.bias=-Math.max(.000066,r*2.35/shadowSize/1550)*(1+daylight.warm.value*.65);light.shadow.radius=r<125?2.35:1.48;c.updateProjectionMatrix();renderer.shadowMap.needsUpdate=true;shadowInfo=[r,x,z]}
+ const placed=[];
+ for(let [e,v] of pins){let q=v.clone().project(cam),u=(q.x+1)*innerWidth/2,l=(1-q.y)*innerHeight/2;
+ let on=show&&idx!==31&&idx!==30&&idx!==26&&!['老子像','乒乓球桌','小亭'].includes(e.innerText)&&(!refOn||u<innerWidth*.68)&&d>330&&!anim&&u>36&&u<innerWidth-36&&l>90&&l<innerHeight-76&&!placed.some(([x,y])=>Math.abs(x-u)<76&&Math.abs(y-l)<36);
+ e.hidden=!on;if(on){placed.push([u,l]);e.style.left=u+'px';e.style.top=l+'px'}}
+ display(d);dirty=false
+}
+function loop(t){
+ let dt=Math.min(.05,(t-stamp)/1000);stamp=t;
+ if(anim){let f=Math.min(1,Math.max(0,(t-anim.t)/980)),k=f*f*(3-2*f);state=anim.a.map((a,i)=>a+(anim.v[i]-a)*k);if(f>=1)anim=null;dirty=true}
+ if(rotate){state[3]+=dt*.13;dirty=true}
+ if(dirty)draw();requestAnimationFrame(loop)}
+$('#labels').onclick=e=>{show=!show;e.currentTarget.classList.toggle('sel',show);dirty=true};
+$('#auto').onclick=e=>{anim=null;rotate=!rotate;e.currentTarget.classList.toggle('sel',rotate);dirty=true};
+$('#reset').onclick=()=>go(0);$('#about').onclick=()=>$('dialog').showModal();
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function zoom(m){stop();state[5]=clamp(state[5]*m,.85,4000);dirty=true}
+$('#plus').onclick=()=>zoom(.78);$('#minus').onclick=()=>zoom(1.28);
+canvas.onwheel=e=>{e.preventDefault();zoom(Math.exp(clamp(e.deltaY,-240,240)*.00125))};canvas.oncontextmenu=e=>e.preventDefault();
+const fingers=new Map();
+canvas.onpointerdown=e=>{stop();canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,[e.clientX,e.clientY])};
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{fingers.delete(e.pointerId);dirty=true};
+canvas.onpointermove=e=>{let a=fingers.get(e.pointerId);if(!a)return;let u=e.clientX,v=e.clientY,dx=u-a[0],dy=v-a[1];fingers.set(e.pointerId,[u,v]);
+ if(fingers.size===2||e.buttons===2||e.shiftKey){
+ if(fingers.size===2){let b=[...fingers].find(p=>p[0]!==e.pointerId)[1];zoom(Math.hypot(a[0]-b[0],a[1]-b[1])/Math.max(1,Math.hypot(u-b[0],v-b[1])));dx/=2;dy/=2}
+ let t=state[3],f=.65*state[5]/innerHeight;
+ state[0]-=f*(dx*Math.cos(t)+dy*Math.sin(t));state[2]+=f*(dx*Math.sin(t)-dy*Math.cos(t))
+ }else{state[3]-=dx*.006;state[4]=clamp(state[4]+dy*.005,-.45,1.569)}dirty=true};
+canvas.ondblclick=e=>{let ray=new T.Raycaster;ray.setFromCamera({x:e.clientX*2/innerWidth-1,y:1-e.clientY*2/innerHeight},cam);let hit=ray.intersectObjects(root.children,true)[0];if(hit){let p=hit.point;anim={a:state.slice(),v:[p.x,p.y,p.z,state[3],state[4],Math.max(10,state[5]*.42)],t:performance.now()}}}
+draw();$('#loading').remove();requestAnimationFrame(loop)
+}
+init().catch(e=>{$('#loading').textContent='请使用开启硬件加速的新版 Edge 或 Chrome 打开。';console.error(e)})
+</script></body></html>
+

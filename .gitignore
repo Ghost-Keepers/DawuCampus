@@ -1,0 +1,53 @@
+# GitHub 精简版。默认忽略所有文件，只开放下面的目录和文件。
+# 本地指南、实景原图、历史版本、离线网页、GLB、视频与压缩包留在本机。
+*
+!/.gitignore
+# 根目录 README.md 和本地指南.md 仅供本机使用。
+!/.github/
+!/.github/README.md
+
+# 原始 Blender 工程留在本机，公开副本不含本机用户目录或贴图绝对路径。
+!/01_模型与发布/
+!/01_模型与发布/公开版/
+!/01_模型与发布/公开版/大悟一中-V18.blend
+!/01_模型与发布/说明.txt
+!/01_模型与发布/V18预览/
+!/01_模型与发布/V18预览/*.jpg
+
+# 保留封面，不上传成片。
+!/02_其他成片/
+!/02_其他成片/*封面.jpg
+
+# 建模代码、网页模板、漫游界面和第三方库许可。
+!/work/
+!/work/*.py
+!/work/*.js
+!/work/*.css
+# page17 是 compose18 的输入，page18.html 是中间输出。
+!/work/page17.html
+!/work/page18walk.html
+!/work/video18.html
+!/work/walk.html
+!/work/license.txt
+!/work/README18.md
+
+# 只收录三套视频的制作代码和字幕。完整对比长图保留在本地。
+!/work/reel18/
+!/work/wide18/
+!/work/short18/
+!/work/reel18/*.py
+!/work/wide18/*.py
+!/work/short18/*.py
+!/work/short18/burn.js
+!/work/short18/captions.srt
+
+# 本机下载工具、临时文件和依赖不发布。
+/work/**/transfer.py
+/work/reel18/composite.py
+/work/short18/setup.py
+/work/deps/
+**/__pycache__/
+*.blend[0-9]*
+*.blend@
+*.tmp
+.env*
