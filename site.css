@@ -1,0 +1,39 @@
+#loading {
+  position:fixed;inset:0;transform:none;z-index:1000;display:flex;
+  align-items:flex-end;overflow:auto;padding:clamp(24px,7vw,130px);
+  color:#fff;background:linear-gradient(13deg,#061e1ced 1%,#071d1ba6 28%,#122c2408 73%),
+    #163833 url("gate.jpg") center center/cover no-repeat;
+}
+.intro {width:min(100%,460px);text-shadow:0 1px 10px #00181177;margin-top:auto}
+.intro small,.film small {font:600 11px Arial;letter-spacing:2.6px;color:#d0f7d9}
+.intro small:before {background:currentColor}
+.intro h2,.film h1 {font:700 clamp(26px,4.7vw,54px)/1.3 SimSun,serif;letter-spacing:.08em;margin:13px 0 8px}
+.intro p {margin:0 0 36px;letter-spacing:.12em;font-size:15px}
+.intro progress {appearance:none;border:0;height:4px;background:#ffffff52;border-radius:4px;width:100%;overflow:hidden}
+.intro progress::-webkit-progress-bar {background:transparent}
+.intro progress::-webkit-progress-value {background:#b5eac9}
+.intro progress::-moz-progress-bar {background:#b5eac9}
+#phase {margin:10px 0 22px;line-height:1.65;font-size:13px;font-variant-numeric:tabular-nums}
+.intro a,.film a,#retry {display:inline-block;border-radius:32px;padding:12px 18px;text-decoration:none;
+  color:#143d33;background:#effbf2;font:600 13px/1.3 "Microsoft YaHei",sans-serif;text-shadow:none}
+#retry[hidden]{display:none}
+.intro a:hover,.film a:hover,#retry:hover {background:#ccf4d6}
+.film {margin:0;min-height:100vh;color:#f2fff8;background:#0b211f;
+  display:grid;place-items:center;font:14px "Microsoft YaHei",sans-serif}
+.film main {width:min(94vw,1280px);padding:4vh 0}
+.film h1 {font-size:clamp(23px,3vw,36px)}
+.film video {display:block;width:100%;max-height:72vh;background:#041110;aspect-ratio:16/9;margin:22px 0;border-radius:10px}
+.film section {display:flex;align-items:center;flex-wrap:wrap;gap:14px}
+.film span {margin-right:auto;color:#c8dbd5}
+.film .save {color:#d2f7e2;background:none;border:1px solid #82a598}
+.film .save:hover {color:#143d33}
+@media(max-width:600px) {
+  #loading {background-image:linear-gradient(0deg,#061e1cf5 0%,#071d1b9c 43%,#122c2408 83%),url("gate.jpg");padding-bottom:10vh}
+  .film span {width:100%}
+  .film main {width:92vw}
+}
+@media(max-height:450px) {
+  #loading {padding:15px 5vw}
+  .intro p {margin-bottom:12px}
+  #phase {margin:6px 0 10px}
+}
